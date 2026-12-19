@@ -48,6 +48,15 @@ Use the same origin everywhere; if you choose `127.0.0.1` instead of `localhost`
 
 Google Web OAuth documentation: https://developers.google.com/identity/protocols/oauth2/web-server
 
+## Deploy to Vercel
+
+The repository includes `vercel.json`, `api/index.js`, and build-time static assets (`public/`) for Vercel Node.js 24 deployment:
+
+1. Connect the repository in Vercel and deploy (Build Command: `npm run build`, Output Directory: `public`, Node.js Version: `24.x`).
+2. Public pages (`/`, `/explore`, `/menu/the-urban-cafe?table=1`), table QR generation (`/api/qr`), and the `/owner/demo` workspace work immediately.
+3. For persistent data across serverless instances on Vercel, set `TURSO_DATABASE_URL` and `TURSO_AUTH_TOKEN` (Turso/libSQL) in Vercel Environment Variables; without them, Vercel falls back to an instance-local `/tmp/dineflow.sqlite` database.
+4. For real owner and admin Google sign-in on Vercel, set `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `DINEFLOW_ADMIN_EMAIL`, and `APP_ORIGIN` (e.g., `https://your-project.vercel.app`) and register `https://your-project.vercel.app/auth/callback` in Google Cloud OAuth.
+
 ## Deploy independently to Cloudflare Workers + D1
 
 A Worker is the production target because the app contains a real backend with a D1 database. GitHub Pages alone cannot run this app. You need your own Cloudflare account; check applicable free-tier limits and costs before production launch.

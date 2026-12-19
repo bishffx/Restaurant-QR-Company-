@@ -44,7 +44,7 @@ async function rate(env,key,seconds,max){
  return Number(r.hits)<=max;
 }
 async function visitor(req,user){
- const input=user?.id||req.headers.get("cf-connecting-ip")||"anonymous";
+ const input=user?.id||req.headers.get("cf-connecting-ip")||req.headers.get("x-real-ip")||req.headers.get("x-forwarded-for")?.split(",")[0]?.trim()||"anonymous";
  const digest=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(input));
  return Array.from(new Uint8Array(digest)).map(x=>x.toString(16).padStart(2,"0")).join("").slice(0,32);
 }
