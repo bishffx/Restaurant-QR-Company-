@@ -1,0 +1,18 @@
+name = "restaurant-qr-company"
+main = "dist/server/index.js"
+compatibility_date = "2026-12-01"
+workers_dev = true
+
+[build]
+command = "npm run build"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "dineflow"
+database_id = "REPLACE_WITH_YOUR_CLOUDFLARE_D1_DATABASE_ID"
+migrations_dir = "drizzle"
+
+[vars]
+APP_ORIGIN = "https://REPLACE_WITH_YOUR_WORKER_DOMAIN"
+# Set GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET and DINEFLOW_ADMIN_EMAIL
+# using wrangler secret put; do not commit credentials.
